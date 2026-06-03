@@ -87,12 +87,17 @@ RUN apt-get update \
        python3 \
        python3-pip \
        python3-venv \
+       python3-dev \
        python3-toml \
        tini \
+       build-essential \
+       pkg-config \
        # Fonts and font config
        fontconfig \
        libfontconfig1 \
        libfreetype6 \
+       libcairo2 \
+       libcairo2-dev \
        fonts-noto \
        fonts-noto-cjk \
        fonts-noto-color-emoji \
@@ -142,7 +147,7 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 # Python deps: ensure uvicorn + app install (pyproject or setup)
 RUN pip install --no-cache-dir --upgrade pip \
- && pip install --no-cache-dir uvicorn fastapi toml \
+ && pip install --no-cache-dir uvicorn fastapi toml pycairo \
  && if [ -f /app/meme-generator/requirements.txt ]; then \
       pip install --no-cache-dir -r /app/meme-generator/requirements.txt; \
     fi \
@@ -154,7 +159,7 @@ RUN pip install --no-cache-dir --upgrade pip \
     fi
 
 COPY scripts/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 ENV MEME_DATA_DIR=/app/data
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
