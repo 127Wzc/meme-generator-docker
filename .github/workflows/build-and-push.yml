@@ -73,6 +73,7 @@ jobs:
         id: meta
         run: |
           IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          IMAGE=$(echo ${IMAGE} | tr '[:upper:]' '[:lower:]')
           echo "image=${IMAGE}" >> $GITHUB_OUTPUT
           echo "tag_sha=${IMAGE}:sha-${GITHUB_SHA}" >> $GITHUB_OUTPUT
           if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
