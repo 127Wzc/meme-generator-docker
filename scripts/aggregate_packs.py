@@ -89,6 +89,10 @@ def detect_repo_name(path: Path) -> str:
         return "contrib"
     if name == "meme-generator":
         return "main"
+    if name == "meme_emoji_nsfw":
+        return "emoji_nsfw"
+    if name == "meme-generator-jj":
+        return "jj"
     if name == "tudou-meme":
         return "tudou"
     if name == "meme-generator-cute":
